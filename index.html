@@ -1,155 +1,253 @@
-/* ============ HELPERS ============ */
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Your Name - student, learner and achiever." />
+  <title>Your Name | Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
-/* ============ FOOTER YEAR ============ */
-$("#year").textContent = new Date().getFullYear();
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">YN<span>.</span></a>
 
-/* ============ MOBILE MENU ============ */
-const navLinks = $("#nav-links");
-$("#menu-toggle").addEventListener("click", () => navLinks.classList.toggle("open"));
-$$("#nav-links a").forEach(link =>
-  link.addEventListener("click", () => navLinks.classList.remove("open"))
-);
+      <nav id="nav-links" class="nav-links">
+        <a href="#about">About</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-/* ============ NAVBAR SHADOW + ACTIVE LINK ============ */
-const navbar = $("#navbar");
-const sections = $$("main section[id]");
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 20);
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1>Your Name</h1>
+          <h2 class="typing">I'm a <span id="typed"></span><span class="cursor">|</span></h2>
+          <p class="lead">
+            A 17-year-old student passionate about learning, building and making a
+            difference. Take a look at what I've achieved so far.
+          </p>
+          <div class="hero-buttons">
+            <a href="#achievements" class="btn btn-primary">View Achievements</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
 
-  let current = "home";
-  sections.forEach(sec => {
-    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
-  });
-  $$("#nav-links a").forEach(a =>
-    a.classList.toggle("active", a.getAttribute("href") === "#" + current)
-  );
-});
+        <div class="hero-photo reveal">
+          <div class="photo-frame">
+            <!-- Replace images/profile.jpg with your own photo -->
+            <img src="images/profile.jpg" alt="Portrait of Your Name" />
+          </div>
+        </div>
+      </div>
+    </section>
 
-/* ============ DARK MODE (remembers choice) ============ */
-const themeBtn = $("#theme-toggle");
-const root = document.documentElement;
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">About Me</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I'm a 17-year-old student at <strong>Your School Name</strong> with a
+              strong interest in <strong>your interests</strong>. I enjoy solving
+              problems, working with a team and learning something new every day.
+            </p>
+            <p>
+              Outside the classroom, I take part in competitions, clubs and
+              community activities. My goal is to study
+              <strong>your dream subject</strong> at university and become
+              <strong>your dream career</strong>.
+            </p>
+          </div>
 
-function setTheme(theme) {
-  root.setAttribute("data-theme", theme);
-  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
-  try { localStorage.setItem("theme", theme); } catch (e) {}
-}
+          <div class="stats reveal">
+            <div class="stat"><span class="count" data-target="17">0</span><small>Years Old</small></div>
+            <div class="stat"><span class="count" data-target="12">0</span><small>Awards</small></div>
+            <div class="stat"><span class="count" data-target="8">0</span><small>Projects</small></div>
+            <div class="stat"><span class="count" data-target="5">0</span><small>Clubs</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-let saved = null;
-try { saved = localStorage.getItem("theme"); } catch (e) {}
-setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section id="achievements" class="section alt">
+      <div class="container">
+        <h2 class="section-title reveal">Achievements</h2>
+        <p class="section-sub reveal">Click any photo to view it larger.</p>
 
-themeBtn.addEventListener("click", () =>
-  setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark")
-);
+        <div class="gallery">
+          <!-- Copy one <figure> block per achievement.
+               Put your photos in the "images" folder and update the src. -->
+          <figure class="card reveal">
+            <img src="images/achievement1.jpg" alt="Science Fair First Prize" />
+            <figcaption>
+              <span class="tag">2026</span>
+              <h3>Science Fair – 1st Prize</h3>
+              <p>Won first place for my project at the district science fair.</p>
+            </figcaption>
+          </figure>
 
-/* ============ TYPING EFFECT ============ */
-const roles = ["Student", "Problem Solver", "Team Leader", "Lifelong Learner"];
-const typedEl = $("#typed");
-let roleIndex = 0, charIndex = 0, deleting = false;
+          <figure class="card reveal">
+            <img src="images/achievement2.jpg" alt="Math Olympiad Medal" />
+            <figcaption>
+              <span class="tag">2025</span>
+              <h3>Math Olympiad – Gold Medal</h3>
+              <p>Ranked in the top 3 among hundreds of participants.</p>
+            </figcaption>
+          </figure>
 
-function type() {
-  const word = roles[roleIndex];
-  typedEl.textContent = word.slice(0, charIndex);
+          <figure class="card reveal">
+            <img src="images/achievement3.jpg" alt="Debate Championship Trophy" />
+            <figcaption>
+              <span class="tag">2025</span>
+              <h3>Debate Championship</h3>
+              <p>Led my school team to the inter-school championship title.</p>
+            </figcaption>
+          </figure>
 
-  if (!deleting && charIndex < word.length) {
-    charIndex++;
-    setTimeout(type, 100);
-  } else if (!deleting) {
-    deleting = true;
-    setTimeout(type, 1400);
-  } else if (charIndex > 0) {
-    charIndex--;
-    setTimeout(type, 50);
-  } else {
-    deleting = false;
-    roleIndex = (roleIndex + 1) % roles.length;
-    setTimeout(type, 300);
-  }
-}
-type();
+          <figure class="card reveal">
+            <img src="images/achievement4.jpg" alt="Volunteer Certificate" />
+            <figcaption>
+              <span class="tag">2024</span>
+              <h3>Community Volunteer Award</h3>
+              <p>Recognised for 100+ hours of community service.</p>
+            </figcaption>
+          </figure>
 
-/* ============ SCROLL REVEAL + SKILL BARS + COUNTERS ============ */
-function animateCount(el) {
-  const target = +el.dataset.target;
-  let n = 0;
-  const step = Math.max(1, Math.ceil(target / 40));
-  const timer = setInterval(() => {
-    n = Math.min(n + step, target);
-    el.textContent = n;
-    if (n >= target) clearInterval(timer);
-  }, 40);
-}
+          <figure class="card reveal">
+            <img src="images/achievement5.jpg" alt="Coding Competition Certificate" />
+            <figcaption>
+              <span class="tag">2024</span>
+              <h3>Coding Competition – Finalist</h3>
+              <p>Reached the finals of a national programming contest.</p>
+            </figcaption>
+          </figure>
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const el = entry.target;
-    el.classList.add("visible");
+          <figure class="card reveal">
+            <img src="images/achievement6.jpg" alt="Sports Day Medal" />
+            <figcaption>
+              <span class="tag">2023</span>
+              <h3>Sports Day – Best Athlete</h3>
+              <p>Won multiple medals in track and field events.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-    $$(".fill", el).forEach(bar => (bar.style.width = bar.dataset.level + "%"));
-    $$(".count", el).forEach(animateCount);
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill reveal">
+            <div class="skill-head"><span>Problem Solving</span><span>90%</span></div>
+            <div class="bar"><div class="fill" data-level="90"></div></div>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head"><span>Public Speaking</span><span>85%</span></div>
+            <div class="bar"><div class="fill" data-level="85"></div></div>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head"><span>Programming</span><span>75%</span></div>
+            <div class="bar"><div class="fill" data-level="75"></div></div>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head"><span>Teamwork &amp; Leadership</span><span>88%</span></div>
+            <div class="bar"><div class="fill" data-level="88"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    observer.unobserve(el);
-  });
-}, { threshold: 0.15 });
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section alt">
+      <div class="container">
+        <h2 class="section-title reveal">Projects</h2>
+        <div class="projects-grid">
+          <article class="project reveal">
+            <div class="project-icon">🔬</div>
+            <h3>Water Purifier Model</h3>
+            <p>A low-cost filtration prototype built for the science fair.</p>
+          </article>
+          <article class="project reveal">
+            <div class="project-icon">💻</div>
+            <h3>Study Planner App</h3>
+            <p>A simple web app that helps students organise their study time.</p>
+          </article>
+          <article class="project reveal">
+            <div class="project-icon">🌱</div>
+            <h3>School Green Initiative</h3>
+            <p>Organised a tree-planting and recycling drive at school.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-$$(".reveal").forEach(el => observer.observe(el));
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="container contact-wrap">
+        <h2 class="section-title reveal">Get In Touch</h2>
+        <p class="section-sub reveal">Have a question or an opportunity? Send me a message.</p>
 
-/* ============ MISSING-IMAGE FALLBACK ============ */
-$$(".card img").forEach(img => {
-  img.addEventListener("error", () => img.closest(".card").classList.add("no-img"));
-});
+        <form id="contact-form" class="form reveal" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-/* ============ LIGHTBOX FOR ACHIEVEMENT PHOTOS ============ */
-const lightbox = $("#lightbox");
-const lightboxImg = $("#lightbox-img");
-const lightboxCaption = $("#lightbox-caption");
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="socials">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </div>
+      <p>&copy; <span id="year"></span> Your Name. All rights reserved.</p>
+    </div>
+  </footer>
 
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-}
+  <!-- ============ LIGHTBOX ============ -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
 
-$$(".card img").forEach(img => {
-  img.addEventListener("click", () => {
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightboxCaption.textContent = img.alt;
-    lightbox.classList.add("open");
-    lightbox.setAttribute("aria-hidden", "false");
-  });
-});
-
-$("#lightbox-close").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
-
-/* ============ CONTACT FORM (front-end validation only) ============ */
-const form = $("#contact-form");
-const status = $("#form-status");
-
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  let valid = true;
-
-  $$(".field", form).forEach(field => {
-    const input = $("input, textarea", field);
-    const emailOk = input.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
-    const ok = input.value.trim() !== "" && emailOk;
-    field.classList.toggle("error", !ok);
-    if (!ok) valid = false;
-  });
-
-  status.className = "form-status " + (valid ? "ok" : "bad");
-  status.textContent = valid
-    ? "Thank you! Your message is ready to send."
-    : "Please fill in all fields correctly.";
-
-  if (valid) form.reset();
-  // To really receive messages, connect this form to a service
-  // such as Formspree or EmailJS.
-});
+  <script src="script.js"></script>
+</body>
+</html>
