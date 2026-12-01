@@ -47,7 +47,7 @@ themeBtn.addEventListener("click", () =>
 );
 
 /* ============ TYPING EFFECT ============ */
-const roles = ["Student", "Problem Solver", "Team Leader", "Lifelong Learner"];
+const roles = ["an Explorer", "an MUN Delegate", "a Debater", "a Lifelong Learner"];
 const typedEl = $("#typed");
 let roleIndex = 0, charIndex = 0, deleting = false;
 
